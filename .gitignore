@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.wrangler/
+.env
+.env.*
+!.env.example
+qa/screenshots/
+qa/results.json
+.DS_Store
+dist/
+qa/

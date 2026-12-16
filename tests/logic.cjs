@@ -1,0 +1,21 @@
+const assert=require("node:assert/strict");
+const logic=require("../src/assets/js/logic.js");
+const tests=[];
+function test(name,fn){fn();tests.push({name,status:"PASS"});}
+test("stored preference wins",()=>assert.equal(logic.suggestLanguage("ru","en","US"),"ru"));
+test("browser choice wins over country",()=>assert.equal(logic.suggestLanguage(null,"ru","LV"),"ru"));
+test("country fallback for supported languages",()=>assert.equal(logic.suggestLanguage(null,"de","RU"),"ru"));
+test("unsupported language safe default",()=>assert.equal(logic.suggestLanguage(null,"de","DE"),"en"));
+test("invalid consent safely rejected",()=>assert.equal(logic.validConsent("garbage"),null));
+test("reject optional persists as valid",()=>assert.equal(logic.validConsent("reject"),"reject"));
+test("analytics not allowed before choice",()=>assert.equal(logic.canLoadAnalytics(null,"test-token"),false));
+test("analytics not allowed after refusal",()=>assert.equal(logic.canLoadAnalytics("reject","test-token"),false));
+test("analytics not allowed without configuration",()=>assert.equal(logic.canLoadAnalytics("allow",""),false));
+test("analytics allowed only explicit choice plus token",()=>assert.equal(logic.canLoadAnalytics("allow","test-token"),true));
+test("synthetic schedules differ by specialist",()=>assert.notEqual(logic.slotsFor("TEST 1")[0].time,logic.slotsFor("TEST 2")[0].time));
+test("unavailable slot cannot be selected in fixture",()=>assert.equal(logic.slotsFor("TEST 1").filter(x=>!x.available).length,1));
+const listings=[{kind:"villa",prices:{USD:420000}},{kind:"apartment",prices:{USD:180000}}];
+test("property filter by kind",()=>assert.equal(logic.filterListings(listings,"villa","USD",500000).length,1));
+test("property filter by budget",()=>assert.equal(logic.filterListings(listings,"all","USD",200000)[0].kind,"apartment"));
+test("property empty result",()=>assert.equal(logic.filterListings(listings,"all","USD",100000).length,0));
+console.log(JSON.stringify({tests,total:tests.length},null,2));
