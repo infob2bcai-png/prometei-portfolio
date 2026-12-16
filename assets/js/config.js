@@ -1,0 +1,1 @@
+window.PORTFOLIO_CONFIG = Object.freeze({"prefix": "/prometei-portfolio", "siteUrl": "https://infob2bcai-png.github.io/prometei-portfolio", "repositoryUrl": "https://github.com/infob2bcai-png/prometei-portfolio", "contactUrl": "", "analyticsToken": ""});

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://infob2bcai-png.github.io/prometei-portfolio/sitemap.xml
