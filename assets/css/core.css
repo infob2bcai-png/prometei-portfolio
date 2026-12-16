@@ -5,3 +5,13 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Avoid unbreakable text overflow with long localized headings. */
 h1,h2,h3{overflow-wrap:break-word}
+@media (max-width: 520px) {
+  nav { flex-wrap: wrap; column-gap: 12px; row-gap: 6px; }
+  .hero > *, .hero-copy > *, .demo-grid > *, .flow > *, .module-grid > *,
+  .architecture-links > *, .footer-inner > *, .check-grid > *, .form-pair > *,
+  .slot-grid > *, form, select, input, .button, .hero-image { min-width: 0; max-width: 100%; }
+  .shell {overflow-wrap:anywhere}
+  .architecture-links, .hero-actions, .consent-actions { flex-wrap:wrap; }
+  .flow {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slot-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
