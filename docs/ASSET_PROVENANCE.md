@@ -10,3 +10,6 @@ Four original raster illustrations generated with the built-in ImageGen tool on 
 | realestate.webp | Contemporary hillside villa among wooded landscape at dusk, concrete/glass architectural photo composition, no text/logos |
 
 Design Studio uses original code-native HTML/CSS concept graphics; no simulated photographer credit or borrowed proprietary artwork. Favicon is an original simple project lettermark, not the approved internal Prometei flame. No remote stock images, third-party logos, web fonts or donor code are included.
+## Published projects
+
+The images in `src/assets/work/` are interface screenshots of the public Cloudflare Pages projects linked in the portfolio. They illustrate the studio, calculator, product guides, calendar and proposal designs. WebIUS and GeoRazum appear in proposal examples. No endorsement or customer relationship is implied.

@@ -89,6 +89,8 @@ with sync_playwright() as p:
     check("privacy page accessible after refusal",page.locator("main h1").count()==1)
     page.goto(f"{BASE}/en/",wait_until="networkidle")
     check("portfolio index lists all five demos",page.locator(".hub-card").count()==5)
+    check("featured design studio",page.locator(".studio-shot").get_attribute("href")=="https://prometeidesign.pages.dev/?lang=en")
+    check("published work links",page.locator(".published").count()==9)
     page.screenshot(path=str(SCREEN/"hub-desktop-mobile.png"),full_page=True)
     ctx.close();browser.close()
 check("no JavaScript page errors",not errs)

@@ -1,0 +1,83 @@
+[
+  [
+    "en-garage",
+    "garage-calc-v10",
+    "C0 · Drawings and 3D model",
+    "C0 · Чертежи и 3D-модель",
+    "Inspect the frame, switch between drawings and explore a construction calculator. Choose English in the toolbar.",
+    "Изучите каркас, переключайтесь между чертежами и попробуйте строительный калькулятор.",
+    "/#model-3d"
+  ],
+  [
+    "en-webius-motion-lab",
+    "webius-motion-lab",
+    "WebIUS · Motion Lab",
+    "WebIUS · Motion Lab",
+    "One partnership proposal told three ways, through business outcomes, an editorial story and a network of services.",
+    "Три варианта одного предложения о сотрудничестве — деловой, журнальный и сетевой.",
+    "/en/index.html"
+  ],
+  [
+    "georazum-prometei",
+    "georazum-prometei",
+    "GeoRazum · Land research",
+    "ГеоРазум · Анализ участков",
+    "A map-led proposal connecting site research, planning and property decisions. Russian.",
+    "Предложение о сотрудничестве в формате интерактивного справочника с картами и сценариями выбора участка.",
+    "/"
+  ],
+  [
+    "solar-year",
+    "solar-year",
+    "Solar Year · Calendar",
+    "Солнечный год · Календарь",
+    "A visual introduction to a personal calendar for web and Android. Explore daylight, weather and journal entries. Russian.",
+    "Иллюстрированный рассказ о календаре для браузера и Android. Световой день, погода и личные записи.",
+    "/"
+  ],
+  [
+    "en-webius-uipro-prometei",
+    "webius-uipro-prometei",
+    "WebIUS · Executive presentation",
+    "WebIUS · Деловая презентация",
+    "A dark, high-contrast version of the integration proposal with a map and a summary of the business case.",
+    "Контрастная тёмная версия предложения об интеграции с картой и кратким обзором возможностей.",
+    "/en/index.html"
+  ],
+  [
+    "en-webius-dsgn-prometei",
+    "webius-dsgn-prometei",
+    "WebIUS · Product walkthrough",
+    "WebIUS · Обзор продукта",
+    "A light, map-led presentation traces the customer journey from an ad to an order.",
+    "Светлая презентация с картой показывает путь от рекламы до заказа.",
+    "/en/index.html"
+  ],
+  [
+    "webius-dsgn-lnd",
+    "webius-dsgn-lnd",
+    "WebIUS · Campaign page",
+    "WebIUS · Лендинг",
+    "A short single-page pitch with product screens and examples. Russian.",
+    "Краткая версия предложения на одной странице с экранами продукта и примерами.",
+    "/"
+  ],
+  [
+    "en-webius-prometei",
+    "webius-prometei",
+    "WebIUS · Integration guide",
+    "WebIUS · Интеграция",
+    "A document-style presentation with a persistent table of contents for exploring the proposed integration.",
+    "Презентация в формате документа с боковой навигацией по разделам предложения.",
+    "/en/index.html"
+  ],
+  [
+    "slotdock-platform",
+    "slotdock-platform",
+    "SlotDock · Platform guide",
+    "SlotDock · Обзор платформы",
+    "A technical reference site with a process map and a catalog of business software modules. Russian.",
+    "Технический справочник с картой процессов и каталогом программных модулей для бизнеса.",
+    "/"
+  ]
+]

@@ -45,14 +45,15 @@ def head(l,slug,title,desc,theme,root=False):
 def header(l,slug,brand=None):
     if slug and slug not in ("privacy",):
         nav=f'<a href="#demo">{tr(l,"Live demo","Демонстрация")}</a><a href="#architecture">{tr(l,"Architecture","Архитектура")}</a>'
+    elif not slug: nav=f'<a href="#work">{tr(l,"Selected work","Проекты")}</a>'
     else: nav=f'<a href="{link("",l)}">{tr(l,"Portfolio","Портфолио")}</a>'
     return f'''<header class="site-header"><div class="shell header-inner">
 <a class="brand" href="{link("",l)}" aria-label="Prometei portfolio"><b>PROMETEI<span>.</span></b><small>{e(brand or tr(l,"PORTFOLIO","ПОРТФОЛИО"))}</small></a>
-<nav aria-label="{tr(l,"Main navigation","Навигация")}">{nav}<a class="portfolio-link" href="{link("",l)}">{tr(l,"All demos","Все демо")}</a></nav>
+<nav aria-label="{tr(l,"Main navigation","Навигация")}">{nav}<a class="portfolio-link" href="{link("",l)}#demos">{tr(l,"All demos","Все демо")}</a></nav>
 <div class="language" aria-label="{tr(l,"Language","Язык")}"><a href="{link(slug,'en')}" data-lang-choice="en" {'aria-current="page"' if l=='en' else ''}>EN</a><a href="{link(slug,'ru')}" data-lang-choice="ru" {'aria-current="page"' if l=='ru' else ''}>RU</a></div>
 </div></header><aside id="locale-suggestion" class="locale-suggestion" hidden aria-live="polite"><span id="locale-msg"></span><a id="locale-go" class="textlink" href="{link(slug,'ru' if l=='en' else 'en')}"></a><button type="button" class="plain" id="locale-dismiss" aria-label="{tr(l,"Dismiss suggestion","Закрыть предложение")}">×</button></aside>'''
 def footer(l):
-    return f'''<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="{link("",l)}"><b>PROMETEI<span>.</span></b></a><p>{tr(l,"Public technology showcase. Original demos and module architecture.","Публичное портфолио технологий. Оригинальные демо и архитектура модулей.")}</p></div><div class="foot-links"><a href="{link("",l)}">{tr(l,"All demos","Все демо")}</a><a href="{link("privacy",l)}">{tr(l,"Privacy & consent","Конфиденциальность")}</a><button class="plain" type="button" data-consent-open>{tr(l,"Cookie settings","Настройки cookies")}</button><a data-source-link hidden rel="noopener noreferrer" target="_blank">{tr(l,"Source code","Исходный код")}</a><a data-contact-link hidden rel="noopener noreferrer" target="_blank">{tr(l,"Contact Prometei","Связаться с Prometei")}</a></div></div></footer>
+    return f'''<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="{link("",l)}"><b>PROMETEI<span>.</span></b></a><p>{tr(l,"Public technology showcase. Original demos and module architecture.","Публичное портфолио технологий. Оригинальные демо и архитектура модулей.")}</p></div><div class="foot-links"><a href="{link("",l)}#demos">{tr(l,"All demos","Все демо")}</a><a href="{link("privacy",l)}">{tr(l,"Privacy & consent","Конфиденциальность")}</a><button class="plain" type="button" data-consent-open>{tr(l,"Cookie settings","Настройки cookies")}</button><a data-source-link hidden rel="noopener noreferrer" target="_blank">{tr(l,"Source code","Исходный код")}</a><a data-contact-link hidden rel="noopener noreferrer" target="_blank">{tr(l,"Contact Prometei","Связаться с Prometei")}</a></div></div></footer>
 <section id="consent" class="consent" aria-label="{tr(l,'Privacy preferences','Настройки конфиденциальности')}" hidden><div class="consent-inner"><div><h2>{tr(l,"Your privacy choices","Ваши настройки конфиденциальности")}</h2><p>{tr(l,"Necessary storage remembers language and consent. Optional analytics is off unless you allow it.","Необходимое хранение запоминает язык и согласие. Аналитика отключена, пока вы её не разрешите.")}</p><label class="consent-choice" id="consent-detail" hidden><input type="checkbox" id="allow-analytics"> {tr(l,"Allow optional analytics","Разрешить аналитику")}</label></div><div class="consent-actions">{button(l,"Reject optional","Отклонить необязательные","button","button secondary",'id="consent-reject"')}{button(l,"Settings","Настроить","button","button secondary",'id="consent-settings"')}{button(l,"Accept analytics","Разрешить аналитику","button","button",'id="consent-accept"')}{button(l,"Save choices","Сохранить выбор","button","button",'id="consent-save" hidden')}<button class="plain" type="button" id="consent-close" hidden aria-label="{tr(l,'Close preferences','Закрыть настройки')}">×</button></div></div></section><div class="toast" id="toast" role="status" hidden></div></body></html>'''
 def demo_b2b(l):
     return f'''<form id="b2b-form" class="demo-form" autocomplete="off">
@@ -89,14 +90,40 @@ def page(slug,l):
     demo=f'<section id="demo" class="demo-section"><div class="shell demo-grid"><div class="section-intro"><p class="eyebrow">{tr(l,"INTERACTIVE DEMO","ИНТЕРАКТИВНОЕ ДЕМО")}</p><h2>{txt(s["demo_title"],l)}</h2><p>{txt(s["demo_desc"],l)}</p></div><div class="demo-panel">{demo_html(slug,l)}</div></div></section>'
     arch=f'<section id="architecture" class="architecture shell"><div class="section-intro"><p class="eyebrow">PROMETEI PLATFORM</p><h2>{tr(l,"The architecture behind the experience.","Архитектура решения.")}</h2><p>{tr(l,"How this demonstration maps to the existing platform modules. This public sample is not connected to the operational platform.","Как демонстрация соотносится с действующими модулями. Публичный образец не подключён к рабочей платформе.")}</p></div><ol class="flow">'+''.join(f'<li>{e(x)}</li>' for x in s["flow"][l])+'</ol><div class="module-grid">'+''.join(f'<article class="module"><h3>{e(n)}</h3><p>{txt(d,l)}</p></article>' for n,d in s["modules"])+f'</div><p class="boundary">{txt(s["evidence"],l)}</p><p class="technical-note">{tr(l,"This demo runs in your browser using sample data.","Демо работает в браузере на тестовых данных.")}</p><div class="architecture-links"><a class="button secondary" data-source-link hidden target="_blank" rel="noopener noreferrer">{tr(l,"View source","Открыть исходники")}</a><a class="button secondary" data-contact-link hidden target="_blank" rel="noopener noreferrer">{tr(l,"Contact Prometei","Связаться с Prometei")}</a></div></section>'
     return head(l,slug,s["name"][l],desc,theme)+header(l,slug,s["name"][l])+f'<main id="main">{hero}{benefits}{demo}{arch}</main>'+footer(l)
+def showcase(l):
+    def t(en,ru): return tr(l,en,ru)
+    studio="https://prometeidesign.pages.dev/?lang="+l
+    work=json.loads((ROOT/"src/work.json").read_text(encoding="utf-8"))
+    cards=[]
+    for image,site,title,ru,copy,translation,path in work:
+        url="https://"+site+".pages.dev"+(path if l=="en" or path.startswith("/#") else "/")
+        cards.append(f'''<a class="published" href="{url}">
+          <img src="/assets/work/{image}.jpg" width="1360" height="830" loading="lazy" alt="{e(t(title,ru))}">
+          <h3>{e(t(title,ru))} ↗</h3><p>{e(t(copy,translation))}</p></a>''')
+    return f'''<section class="feature shell">
+      <div><p class="eyebrow">{t("FEATURED PROJECT · 14 LANGUAGES","ГЛАВНЫЙ ПРОЕКТ · 14 ЯЗЫКОВ")}</p>
+      <h1>Prometei<br>Design Studio</h1>
+      <p>{t("I build web tools for residential design. Explore the C0 house, compare interior concepts and estimate design fees in your currency.","Я создаю веб-инструменты для проектирования жилья. Посмотрите дом C0, сравните интерьеры и рассчитайте стоимость проекта в своей валюте.")}</p>
+      <div class="work-actions"><a class="button" href="{studio}">{t("Open the studio","Открыть студию")} ↗</a>
+      <a href="{studio}#project">{t("C0 drawings","Чертежи C0")} ↗</a></div>
+      <a class="work-sub" href="{link("real-estate",l)}">{t("Try the property search demo","Попробовать поиск недвижимости")} →</a></div>
+      <a href="{studio}" class="studio-shot"><img src="/assets/work/studio-kitchen.jpg" alt="{t('C0 house kitchen and living room in the studio website','Кухня и гостиная дома C0 на сайте студии')}"></a>
+    </section>
+    <section class="shell collection" id="work"><h2>{t("Sites & presentations","Сайты и презентации")}</h2>
+      <p>{t("Selected work on Cloudflare Pages. WebIUS and GeoRazum are partnership proposals, shown here as design studies.","Работы на Cloudflare Pages. WebIUS и ГеоРазум — примеры оформления предложений о сотрудничестве.")}</p>
+      <div class="work-grid">{''.join(cards)}</div></section>
+    <section class="shell collection" id="demos"><h2>{t("Five interactive demos","Пять интерактивных демо")}</h2>
+      <p>{t("Try the English and Russian interfaces with sample data. Each demo runs in your browser.","Попробуйте интерфейсы на русском и английском языках. Все демо работают в браузере на тестовых данных.")}</p></section>'''
+
+
 def hub(l,root=False):
-    title=tr(l,"Five approaches to digital products.","Пять подходов к цифровым продуктам.")
+    title=tr(l,"Web development and interior design","Веб-разработка и дизайн интерьеров")
     desc=tr(l,"Original showcases. Interactive demos. Clear module architecture. Explore the work of Prometei.","Оригинальные решения. Интерактивные демо. Понятная архитектура модулей. Изучите работу Prometei.")
     cards=[]
     for slug,s in SITES.items():
         art=f'<img src="/assets/images/{s["image"]}" alt="{txt(s["alt"],l)}" loading="lazy" width="1440" height="960">' if s.get("image") else '<div class="hub-design-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>'
         cards.append(f'<a href="{link(slug,l)}" class="hub-card"><div class="hub-card-image">{art}</div><div class="hub-card-info"><h2>{txt(s["name"],l)}</h2><p>{txt(s["desc"],l)}</p><span class="textlink">{tr(l,"Open demo","Открыть демо")} ↗</span></div></a>')
-    return head(l,"",title,desc,"hub",root)+header(l,"")+f'<main id="main"><section class="hub-hero shell"><p class="eyebrow">PROMETEI / PUBLIC PORTFOLIO</p><h1>{e(title)}</h1><p class="hero-desc">{e(desc)}</p><p class="hub-note">{tr(l,"White Label development · Platform architecture · Original code","White Label разработка · Архитектура платформы · Оригинальный код")}</p></section><section class="hub-grid shell">{"".join(cards)}</section></main>'+footer(l)
+    return head(l,"",title,desc,"hub",root)+header(l,"")+f'<main id="main">{showcase(l)}<section class="hub-grid shell">{"".join(cards)}</section></main>'+footer(l)
 def privacy(l):
     title=tr(l,"Privacy & consent","Конфиденциальность и согласие")
     paragraphs=[

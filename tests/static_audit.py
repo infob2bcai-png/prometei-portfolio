@@ -15,7 +15,7 @@ class Audit(HTMLParser):
         if tag=="h1":self.h1+=1
         if tag in ["a","link","script","img"]:
             u=a.get("href") or a.get("src")
-            if u and u.startswith("/"):self.links.append(u)
+            if u and u.startswith("/"):self.links.append(urlparse(u).path)
             elif u and u.startswith("http"):self.external.append((tag,u))
         if tag=="img":self.images.append(a)
 for file in sorted(OUT.rglob("*.html")):
