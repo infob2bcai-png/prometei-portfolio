@@ -117,6 +117,13 @@ def showcase(l):
 
 
 def hub(l,root=False):
+    if l=="en":
+        from catalog import homepage
+        title="Web Development, Software, AI, Architecture and Digital Design"
+        desc="Explore Prometei projects and request a website, CRM integration, AI assistant, interior design or interactive presentation."
+        nav=header(l,"").replace('<b>PROMETEI', '<img src="/assets/mark.svg" alt="Prometei flame"><b>PROMETEI').replace('<small>PORTFOLIO</small>','').replace('<a href="#work">Selected work</a>', '<a href="#services">Services</a><a href="#work">Projects</a>').replace('href="/en/#demos">All demos','href="#assistant">AI demo')
+        work=json.loads((ROOT/"src/work.json").read_text(encoding="utf-8"))
+        return head(l,"",title,desc,"hub",root)+nav+homepage(work)+footer(l)
     title=tr(l,"Web development and interior design","Веб-разработка и дизайн интерьеров")
     desc=tr(l,"Original showcases. Interactive demos. Clear module architecture. Explore the work of Prometei.","Оригинальные решения. Интерактивные демо. Понятная архитектура модулей. Изучите работу Prometei.")
     cards=[]

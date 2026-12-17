@@ -13,3 +13,5 @@ Design Studio uses original code-native HTML/CSS concept graphics; no simulated 
 ## Published projects
 
 The images in `src/assets/work/` are interface screenshots of the public Cloudflare Pages projects linked in the portfolio. They illustrate the studio, calculator, product guides, calendar and proposal designs. WebIUS and GeoRazum appear in proposal examples. No endorsement or customer relationship is implied.
+## English service catalog
+The flame is the Prometei brand mark. The kitchen view comes from the published Design Studio project. The five demo previews are screenshots of the bilingual examples in this repository. The two search previews use HTML and CSS.

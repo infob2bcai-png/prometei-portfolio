@@ -1,14 +1,35 @@
-# Prometei · Web development and residential design
+# Prometei · Web, software, AI and design
 
 [Explore in English](https://infob2bcai-png.github.io/prometei-portfolio/en/) · [Открыть на русском](https://infob2bcai-png.github.io/prometei-portfolio/ru/)
 
-## Featured work · Prometei Design Studio
+[**Request a Project ↗**](https://infob2bcai-png.github.io/prometei-portfolio/en/#request) · [Explore 17 projects](https://infob2bcai-png.github.io/prometei-portfolio/en/#work) · [Discuss on Freelancer](https://www.freelancer.com/u/b2bc4)
 
-[![C0 house interior on the English studio site](src/assets/work/studio-kitchen.jpg)](https://prometeidesign.pages.dev/?lang=en)
+## Services
 
-[Open the studio in English](https://prometeidesign.pages.dev/?lang=en) · [C0 drawings](https://prometeidesign.pages.dev/?lang=en#project) · [Floor plan](https://prometeidesign.pages.dev/c0-smart-home/floor-1.svg) · [3D frame](https://garage-calc-v10.pages.dev/#model-3d)
+| What we do | What you can order | Live demo | Get a quote |
+| --- | --- | --- | --- |
+| **Web Development** | Websites, landing pages, web apps and client portals. | [Property search](https://infob2bcai-png.github.io/prometei-portfolio/en/real-estate/) | [Request](https://infob2bcai-png.github.io/prometei-portfolio/en/?service=web#request) |
+| **Software & Automation** | Custom CRM systems, APIs, integrations and workflow automation. | [Brief builder](https://infob2bcai-png.github.io/prometei-portfolio/en/b2b/) | [Request](https://infob2bcai-png.github.io/prometei-portfolio/en/?service=software#request) |
+| **AI Solutions** | AI assistants, searchable knowledge bases and intelligent document search. | [Policy assistant](https://infob2bcai-png.github.io/prometei-portfolio/en/#assistant) | [Request](https://infob2bcai-png.github.io/prometei-portfolio/en/?service=ai#request) |
+| **Architecture & Interior Design** | Technical drawings, floor plans, interiors and 3D visualization. | [Design Studio](https://infob2bcai-png.github.io/prometei-portfolio/en/#studio) | [Request](https://infob2bcai-png.github.io/prometei-portfolio/en/?service=architecture#request) |
+| **Digital Design & Presentations** | UI/UX design, pitch decks and interactive business proposals. | [UI concepts](https://infob2bcai-png.github.io/prometei-portfolio/en/design/) | [Request](https://infob2bcai-png.github.io/prometei-portfolio/en/?service=digital#request) |
 
-The studio connects residential design with interactive software. Visitors can explore the same house through floor plans, technical drawings and interior views, then estimate fees by area and discipline. The language selector offers 14 languages. The calculator supports square metres, square feet and multiple currencies.
+## Featured project · Prometei Design Studio
+
+[![C0 house interior at Prometei Design Studio](https://raw.githubusercontent.com/infob2bcai-png/prometei-portfolio/main/src/assets/work/kitchen.webp)](https://prometeidesign.pages.dev/?lang=en)
+
+How do you review a home design from another country? Explore the C0 house room by room, compare the [floor plan](https://prometeidesign.pages.dev/c0-smart-home/floor-1.svg) with the interior and inspect the [3D frame](https://garage-calc-v10.pages.dev/#model-3d). The website supports **14 languages**, square metres, square feet and estimates in multiple currencies.
+
+[Open the studio](https://prometeidesign.pages.dev/?lang=en) · [View drawings](https://prometeidesign.pages.dev/?lang=en#project) · [Request a design](https://prometeidesign.pages.dev/?lang=en#request)
+
+## Web development and AI in practice
+
+- [Property search](https://infob2bcai-png.github.io/prometei-portfolio/en/real-estate/) lets buyers filter sample homes and prepare a viewing request. The [clinic](https://infob2bcai-png.github.io/prometei-portfolio/en/healthcare/) and [salon](https://infob2bcai-png.github.io/prometei-portfolio/en/beauty/) demos show two ways to arrange a booking.
+- [Project brief builder](https://infob2bcai-png.github.io/prometei-portfolio/en/b2b/) turns a customer's choices into structured data for a sales team. [View code](https://github.com/infob2bcai-png/prometei-portfolio/blob/main/src/assets/js/demos.js)
+- [Policy assistant](https://infob2bcai-png.github.io/prometei-portfolio/en/#assistant) classifies questions about shipping, returns and billing, then quotes a sample policy with its source. [View code](https://github.com/infob2bcai-png/prometei-portfolio/blob/main/src/assets/js/assistant.js)
+- [Portfolio search](https://infob2bcai-png.github.io/prometei-portfolio/en/#finder) ranks matching projects by the words in a brief. Try “property portal” or “chatbot”. [View code](https://github.com/infob2bcai-png/prometei-portfolio/blob/main/src/assets/js/finder.js)
+
+Both search demos run locally in your browser. The public examples are independent of the private Prometei platform.
 
 ## Sites and presentations on Cloudflare Pages
 
@@ -67,6 +88,7 @@ node tests/logic.cjs
 python -m pip install playwright
 python -m playwright install chromium
 python tests/smoke.py
+python tests/catalog.py
 ```
 
 ## Publish a project site
