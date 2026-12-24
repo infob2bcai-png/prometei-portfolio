@@ -7,10 +7,12 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from content import SITES
 from portfolio_r03 import russian_showcase
+from public_compact import compact_page
 OUT=ROOT/"dist"
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir()
 shutil.copytree(ROOT/"src/assets",OUT/"assets")
+shutil.copyfile(ROOT/"src/prometei-compact.css",OUT/"prometei-compact.css")
 BASE=os.getenv("SITE_URL","").rstrip("/")
 PREFIX=urlparse(BASE).path.rstrip("/")
 REPO=os.getenv("PUBLIC_REPO_URL","").rstrip("/")
@@ -27,6 +29,8 @@ def link(p,l): return "/"+l+"/"+(p+"/" if p else "")
 def write(path,s):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
+    if p.suffix == ".html":
+        s=compact_page(s)
     if PREFIX and p.suffix == ".html":
         for attr in ("href", "src"):
             s=s.replace(f'{attr}="/', f'{attr}="{PREFIX}/')

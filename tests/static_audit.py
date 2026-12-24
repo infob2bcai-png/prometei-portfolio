@@ -19,7 +19,9 @@ class Audit(HTMLParser):
             elif u and u.startswith("http"):self.external.append((tag,u))
         if tag=="img":self.images.append(a)
 for file in sorted(OUT.rglob("*.html")):
-    p=Audit();p.feed(file.read_text(encoding="utf-8"));name=file.relative_to(OUT).as_posix()
+    source = file.read_text(encoding="utf-8")
+    p=Audit();p.feed(source);name=file.relative_to(OUT).as_posix()
+    check(name+": shared typography and contact", "data-prometei-compact" in source and 'mailto:petrovalex0182@gmail.com' in source)
     check(name+": exactly one main heading",p.h1==1)
     check(name+": unique IDs",len(set(p.ids))==len(p.ids))
     check(name+": all local paths resolve",all((OUT/u.split("?")[0].lstrip("/")).exists() and (not (OUT/u.lstrip("/")).is_dir() or (OUT/u.lstrip("/")/"index.html").exists()) for u in p.links))
