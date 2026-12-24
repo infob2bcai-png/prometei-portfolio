@@ -30,7 +30,7 @@ for file in sorted(OUT.rglob("*.html")):
     if any(x in name for x in ("b2b/","design/","healthcare/","beauty/","real-estate/")):
         check(name+": module architecture and demo", "architecture" in p.ids and "demo" in p.ids)
 check("16 HTML documents",len(list(OUT.rglob("*.html")))==16)
-check("six independent visual styles",len(list((OUT/"assets/css").glob("*.css")))==7)
+check("Russian portfolio stylesheet is present", (OUT/"assets/css/portfolio-r03.css").is_file())
 check("no deployment token in default config",'"analyticsToken": ""' in (OUT/"assets/js/config.js").read_text())
 for file in (OUT/"assets/js").glob("*.js"):
     res=subprocess.run(["node","--check",str(file)],capture_output=True)

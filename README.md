@@ -2,6 +2,8 @@
 
 [Explore in English](https://infob2bcai-png.github.io/prometei-portfolio/en/) · [Открыть на русском](https://infob2bcai-png.github.io/prometei-portfolio/ru/)
 
+Русская витрина · [направления и примеры](https://infob2bcai-png.github.io/prometei-portfolio/ru/#work) · [продукты и сценарий платформы](https://infob2bcai-png.github.io/prometei-portfolio/ru/#products) · [бесплатный аудит ИИ](https://infob2bcai-png.github.io/prometei-portfolio/ru/#audit).
+
 [**Request a Project ↗**](https://infob2bcai-png.github.io/prometei-portfolio/en/#request) · [Explore 17 projects](https://infob2bcai-png.github.io/prometei-portfolio/en/#work) · [Discuss on Freelancer](https://www.freelancer.com/u/b2bc4)
 
 ## Services
@@ -89,6 +91,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/smoke.py
 python tests/catalog.py
+python tests/portfolio_r03.py
 ```
 
 ## Publish a project site
