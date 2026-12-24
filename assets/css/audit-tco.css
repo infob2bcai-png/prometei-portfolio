@@ -1,0 +1,115 @@
+[data-tco-full] {
+  --tco-paper: var(--surface);
+  --tco-neutral: var(--bg);
+  --tco-text: var(--text, var(--ink));
+  --tco-muted: var(--muted, var(--quiet));
+  --tco-control: var(--control, var(--action));
+  --tco-focus: var(--focus, var(--hover));
+  --tco-active: var(--primary, var(--selected));
+  --tco-inverse: var(--on-primary, var(--inverse));
+  --tco-line: var(--divider, var(--line));
+  --tco-time: var(--mint, var(--tint));
+  color: var(--tco-text);
+  font: 400 14px/1.5 Verdana, Geneva, sans-serif;
+  min-width: 0;
+}
+[data-tco-full] :where(h3, p, dl, dt, dd, legend, label, input, button, summary) {
+  font: 400 14px/1.5 Verdana, Geneva, sans-serif;
+  letter-spacing: normal;
+}
+[data-tco-full] h3 { font-size: 16px; }
+[data-tco-full] :where(h3, p, dl, dd) { margin: 0; }
+.tco-results, .tco-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tco-card, .tco-fieldset, .tco-details {
+  border-radius: 12px;
+  min-width: 0;
+}
+.tco-card {
+  background: var(--tco-neutral);
+  padding: 14px;
+}
+body.theme-portfolio-r03 .tco-card { background: var(--surface); }
+[data-tco-full] .tco-note, .tco-card p {
+  color: var(--tco-muted);
+  font-size: 13px;
+}
+.tco-card dl { margin-top: 8px; }
+.tco-card dl > div {
+  padding: 6px 0;
+  border-top: 1px solid var(--tco-line);
+  min-width: 0;
+}
+.tco-card dt { color: var(--tco-muted); font-size: 13px; }
+.tco-card dd { overflow-wrap: anywhere; }
+.tco-card .tco-hours {
+  background: var(--tco-time);
+  border: 0;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 8px;
+}
+[data-tco-full] .tco-note { margin: 9px 0; max-width: 90ch; }
+.tco-details {
+  padding: 4px 10px;
+  background: var(--tco-paper);
+}
+.tco-details summary, .tco-action {
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--tco-control);
+  color: var(--tco-text);
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tco-details summary { width: fit-content; margin: 5px 0; }
+.tco-form { padding: 4px 0 8px; }
+.tco-fieldset {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  background: var(--tco-neutral);
+  border: 0;
+  margin: 0;
+  padding: 9px;
+}
+.tco-fieldset label { display: grid; min-width: 0; gap: 4px; }
+[data-tco-full] input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: var(--tco-control);
+  color: var(--tco-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+[data-tco-full] .tco-primary,
+[data-tco-full] :where(button, summary):active {
+  background: var(--tco-active);
+  color: var(--tco-inverse);
+}
+[data-tco-full] :where(button, input, summary):focus-visible {
+  outline: 0;
+  box-shadow: none;
+  background: var(--tco-focus);
+  color: var(--tco-text);
+}
+.tco-actions { margin-top: 10px; }
+.tco-actions button:disabled { opacity: .65; cursor: default; }
+@media (max-width: 750px) {
+  .tco-results, .tco-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  [data-tco-full] :where(button, input, summary):focus-visible {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Интерактивные примеры сайтов, ИИ, автоматизации, аналитики и продуктов платформы."><meta name="theme-color" content="#f5f7f7"><title>Портфолио «Прометея» | Prometei</title><link rel="icon" href="/prometei-portfolio/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="ru" href="https://infob2bcai-png.github.io/prometei-portfolio/ru/"><link rel="alternate" hreflang="en" href="https://infob2bcai-png.github.io/prometei-portfolio/en/"><link rel='canonical' href='https://infob2bcai-png.github.io/prometei-portfolio/ru/'>
 <meta property="og:title" content="Портфолио «Прометея» | Prometei"><meta property="og:description" content="Интерактивные примеры сайтов, ИИ, автоматизации, аналитики и продуктов платформы."><meta property="og:type" content="website">
-<link rel="stylesheet" href="/prometei-portfolio/assets/css/core.css"><link rel="stylesheet" href="/prometei-portfolio/assets/css/portfolio-r03.css"><script defer src="/prometei-portfolio/assets/js/config.js"></script><script defer src="/prometei-portfolio/assets/js/logic.js"></script><script defer src="/prometei-portfolio/assets/js/core.js"></script><script defer src="/prometei-portfolio/assets/js/demos.js"></script><script defer src="/prometei-portfolio/assets/js/portfolio-r03.js"></script></head><body data-lang="ru" data-page="home" class="theme-portfolio-r03"><a class="skip" href="#main">К содержанию</a>
+<link rel="stylesheet" href="/prometei-portfolio/assets/css/core.css"><link rel="stylesheet" href="/prometei-portfolio/assets/css/portfolio-r03.css"><script defer src="/prometei-portfolio/assets/js/config.js"></script><script defer src="/prometei-portfolio/assets/js/logic.js"></script><script defer src="/prometei-portfolio/assets/js/core.js"></script><script defer src="/prometei-portfolio/assets/js/demos.js"></script><link rel="stylesheet" href="/prometei-portfolio/assets/css/audit-tco.css"><script defer src="/prometei-portfolio/assets/js/audit-tco.js"></script><script defer src="/prometei-portfolio/assets/js/portfolio-r03.js"></script></head><body data-lang="ru" data-page="home" class="theme-portfolio-r03"><a class="skip" href="#main">К содержанию</a>
     <header class="r03-header">
       <a class="r03-brand" href="#overview"><img src="/prometei-portfolio/assets/mark.svg" width="24" height="24" alt="Знак Прометея" aria-hidden="true">Прометей</a>
       <div class="r03-header-actions">
@@ -19,16 +19,19 @@
         <a class="r03-action" href="#products">Платформа и продукты</a></div>
       <article class="r03-feature" aria-labelledby="r03-feature-title">
         <div class="r03-feature-copy"><h2 id="r03-feature-title">Бесплатный аудит внедрения ИИ</h2>
-          <p>Сравним стоимость одной операции до и после автоматизации. Оценим, когда внедрение окупится.</p>
-          <a class="r03-action primary" href="#audit">Что входит в аудит</a></div>
-        <div class="r03-estimate">
+          <p>Сравните затраты на интеграцию ИИ и замену системы. Проверьте стоимость операции и окупаемость.</p>
+          <a class="r03-action primary" href="#audit">Сравнить сценарии</a></div>
+        <div class="r03-estimate" data-tco-preview>
           <div class="r03-estimate-head"><h3>Стоимость одной операции</h3><span>Пример расчёта</span></div>
           <label class="r03-volume" data-enhanced hidden>Операций в месяц
             <select id="r03-volume"><option value="500">500</option><option value="1000" selected>1 000</option><option value="2000">2 000</option></select>
           </label>
-          <dl class="r03-numbers"><div><dt>Сейчас</dt><dd>93,33 ₽</dd></div>
-            <div><dt>После</dt><dd><output id="r03-unit" for="r03-volume" aria-live="polite">47 ₽</output></dd></div></dl>
-          <a class="r03-text-link" href="https://prometei-casebook.info-b2bcai.workers.dev/#audit">Открыть полный расчёт</a>
+          <dl class="r03-numbers" aria-live="polite">
+            <div><dt>Сейчас</dt><dd data-preview="baseline">103,33 ₽</dd></div>
+            <div><dt>Интеграция</dt><dd data-preview="integration">50 ₽</dd></div>
+            <div><dt>Замена</dt><dd data-preview="replacement">36,33 ₽</dd></div>
+          </dl>
+          <a class="r03-text-link" href="#audit">Открыть полный расчёт</a>
         </div>
       </article>
       <section class="r03-overview-cases" aria-label="Проекты"><a href="#websites" class="r03-preview" aria-label="Студия проектирования: смотреть пример">
@@ -64,16 +67,13 @@
       </section>
       <div class="r03-products-grid"><article class="r03-product"><h3>Консультант</h3><p>Отвечает по материалам компании и показывает источник.</p><a class="r03-action" href="#assistant">Посмотреть работу</a></article><article class="r03-product"><h3>База знаний</h3><p>Помогает находить ответы и связанные документы.</p><a class="r03-action" href="/prometei-portfolio/en/#finder">Попробовать поиск</a></article><article class="r03-product"><h3>CRM360</h3><p>Хранит обращение, его историю и следующий шаг сотрудника.</p><a class="r03-action" href="https://prometei-portfolio.pages.dev/cases/assistant-crm360/">Посмотреть передачу обращения</a></article><article class="r03-product"><h3>СайтЗавод</h3><p>Помогает пройти путь от брифа к сайту услуг.</p><a class="r03-action" href="/prometei-portfolio/ru/b2b/">Посмотреть начало проекта</a></article><article class="r03-product"><h3>Запись на услуги</h3><p>Связывает услугу, расписание и подтверждение.</p><a class="r03-action" href="#booking">Открыть примеры записи</a></article><article class="r03-product"><h3>Расчёт услуг</h3><p>Собирает стоимость выбранных работ в одном расчёте.</p><a class="r03-action" href="https://prometei-price.pages.dev/">Посчитать стоимость</a></article></div>
     </section>
-    <section id="audit" class="r03-panel" data-panel aria-labelledby="r03-title-audit">
-      <div class="r03-titlebar"><div><p>Аудит ИИ</p><h2 id="r03-title-audit">Бесплатный аудит ИИ с юнит-экономикой</h2></div>
-        <a class="r03-action" href="#work">Все направления</a></div>
-      <div class="r03-case-layout has-media">
-        <article class="r03-case-card"><dl><div><dt>Задача</dt><dd>Понять, окупится ли автоматизация одного процесса.</dd></div><div><dt>Что сделали</dt><dd>Сравниваем затраты на одну операцию до и после. Считаем расходы на запуск и работу ИИ.</dd></div><div><dt>Результат</dt><dd>Вы получаете оценку окупаемости и понимаете, что измерить на пилоте.</dd></div></dl>
-          <div class="r03-actions"><a class="r03-action primary" href="https://prometei-casebook.info-b2bcai.workers.dev/#audit">Открыть калькулятор</a><a class="r03-action" href="https://prometei-casebook.info-b2bcai.workers.dev/">Изучить каталог внедрений</a></div></article><div class="r03-case-visual tone-mint"><h3>Что считаем</h3>
-          <ol><li>Время и затраты сейчас</li><li>Расходы на внедрение и работу ИИ</li>
-          <li>Окупаемость при вашем объёме</li></ol><a class="r03-action" href="https://kwork.ru/user/infob2bcai">Обсудить аудит</a></div>
-      </div>
-    </section>
+        <section id="audit" class="r03-panel" data-panel aria-labelledby="r03-title-audit">
+          <div class="r03-titlebar"><div><h2 id="r03-title-audit">Бесплатный аудит ИИ с юнит-экономикой</h2>
+            <p>Интеграция и замена в сравнении с текущим процессом. В полях пример.</p></div>
+            <a class="r03-action" href="#work">Все направления</a></div>
+          <div data-tco-full><noscript>Для расчёта включите JavaScript.</noscript></div>
+          <div class="r03-actions"><a class="r03-action" href="https://kwork.ru/user/infob2bcai">Обсудить аудит</a><a class="r03-action" href="https://prometei-casebook.info-b2bcai.workers.dev/">Изучить каталог внедрений</a></div>
+        </section>
     <section id="websites" class="r03-panel" data-panel aria-labelledby="r03-title-websites">
       <div class="r03-titlebar"><div><p>Сайты и калькуляторы</p><h2 id="r03-title-websites">Студия проектирования</h2></div>
         <a class="r03-action" href="#work">Все направления</a></div>

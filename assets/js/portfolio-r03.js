@@ -102,13 +102,6 @@
     }
   });
 
-  const volume = query("#r03-volume");
-  const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  volume.addEventListener("change", () => {
-    // Illustrated inputs mirror the full public calculator.
-    query("#r03-unit").textContent = money.format(3 * 700 / 60 + 12000 / Number(volume.value));
-  });
-
   if (!window.PORTFOLIO_CONFIG?.analyticsToken) query("#consent").hidden = true;
   page.classList.add("r03-js");
   document.querySelectorAll("[data-enhanced]").forEach(element => { element.hidden = false; });
