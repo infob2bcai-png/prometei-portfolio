@@ -1,0 +1,82 @@
+/* Prometei public examples · consistent typography and public contact. */
+html { font-size: 100% !important; }
+body[data-prometei-compact] {
+  --compact-contact-bg: #edf2f2;
+  --compact-contact-ink: #20282b;
+  --compact-contact-accent: #30517b;
+  --compact-contact-focus: #d3e2ef;
+  font: 400 .875rem/1.5 Verdana, Geneva, sans-serif !important;
+  letter-spacing: normal !important;
+}
+body[data-prometei-compact] :where(*):not(svg, svg *, canvas, [class^="fa-"], [class*=" fa-"], .material-icons, .material-symbols-outlined, .bi, .lucide, [role="img"]) {
+  font-family: Verdana, Geneva, sans-serif !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+body[data-prometei-compact] :is(h1,h2,h3,h4,h5,h6,[role="heading"],.display-title,.hero-title,.section-title) {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+body[data-prometei-compact] :is(p,li,label,button,input,textarea,select,th,td,dt,dd,summary,caption) {
+  line-height: 1.5 !important;
+}
+body[data-prometei-compact] :is(p,li,dt,dd,figcaption,.eyebrow,.subtitle,.lead) {
+  overflow-wrap: anywhere;
+}
+body[data-prometei-compact] :is(small,figcaption,.eyebrow,.kicker) {
+  font-size: .8125rem !important;
+}
+body[data-prometei-compact] :is(.hero,.hero-section,.page-hero,.masthead,.section,.collection,.service-hero) {
+  padding-block: clamp(.85rem, 3vw, 2rem) !important;
+}
+body[data-prometei-compact] :is(.hero,.hero-section,.page-hero,.masthead) {
+  min-height: 0 !important;
+}
+body[data-prometei-compact] :is(.hero,.hero-section,.masthead,.section,.collection) :is(h1,h2,h3) {
+  margin-block: 0 .45rem !important;
+}
+body[data-prometei-compact] a:hover,
+body[data-prometei-compact] :is(button,summary):hover,
+body[data-prometei-compact] :is(a,button,summary):hover :is(span,h2,h3,strong) {
+  text-decoration: none !important;
+}
+body[data-prometei-compact] .prometei-public-contact {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem .65rem;
+  max-width: 100%;
+  margin: .75rem 0 0;
+  padding: .5rem .75rem;
+  border-radius: .55rem;
+  background: var(--compact-contact-bg);
+  color: var(--compact-contact-ink);
+  overflow-wrap: anywhere;
+}
+body[data-prometei-compact] .prometei-public-contact a {
+  color: var(--compact-contact-accent);
+  text-decoration: none;
+  border-radius: .25rem;
+  padding-inline: .15rem;
+}
+body[data-prometei-compact] .prometei-public-contact a:is(:hover,:focus-visible) {
+  background: var(--compact-contact-focus);
+  color: var(--compact-contact-ink);
+}
+:is(html,body)[data-theme="dark"] body[data-prometei-compact],
+body[data-prometei-compact][data-theme="dark"],
+html[data-r03-theme="dark"] body[data-prometei-compact] {
+  --compact-contact-bg: #292f32;
+  --compact-contact-ink: #f3f5f4;
+  --compact-contact-accent: #b7d6ef;
+  --compact-contact-focus: #40586c;
+}
+@media (forced-colors: active) {
+  body[data-prometei-compact] .prometei-public-contact a:focus-visible {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
