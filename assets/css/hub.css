@@ -12,7 +12,7 @@
 .published img {aspect-ratio:1.64;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
 .published h3 {font-size:1.24rem;line-height:1.25;letter-spacing:-.03em;margin:15px 0 7px}
 .published p {font-size:.94rem}
-.published:hover h3,.work-sub:hover,.work-actions a:hover {text-decoration:underline}
+.published:hover h3,.work-sub:hover,.work-actions a:hover {color:var(--accent)}
 @media(max-width:900px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:34px}}
 @media(max-width:560px){.work-grid{grid-template-columns:minmax(0,1fr)}.feature h1{font-size:clamp(2.4rem,11vw,3.8rem)}.work-actions{gap:12px}}
 /* English services and portfolio */
@@ -35,7 +35,8 @@ body:has(.catalog) .brand img{width:42px}
 #services a,.actions,.order,.code,.catalog summary,#direct,#studio-ref{font-weight:650;font-size:.9rem}
 #services a:first-of-type{margin-top:8px}
 .catalog .order,.code a,#direct,#studio-ref{color:var(--accent)}
-.catalog a:not(.button):hover,.catalog summary:hover{text-decoration:underline;text-underline-offset:4px}
+.catalog a:not(.button):hover,.catalog summary:hover{color:var(--accent)}
+.catalog .order:hover,.catalog .code a:hover,.catalog #direct:hover,.catalog #studio-ref:hover{color:var(--ink)}
 .flag,.panel{display:grid;grid-template-columns:1.15fr 1fr;margin:40px 0 74px;background:#152532;color:white;border-radius:12px;overflow:hidden}
 .flag>div,.panel{padding:clamp(25px,4vw,60px)}
 .flag .studio-shot img{height:100%;object-fit:cover;border-radius:0}
