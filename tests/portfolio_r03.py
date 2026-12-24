@@ -58,7 +58,7 @@ try:
                 "e => getComputedStyle(e).borderTopWidth === '0px' && getComputedStyle(e).boxShadow === 'none'"
             )
             assert page.locator(".r03-brand img").evaluate("e => e.getBoundingClientRect().width") == 24
-            assert page.get_by_role("link", name="Что входит в аудит").evaluate(
+            assert page.get_by_role("link", name="Сравнить сценарии").evaluate(
                 "e => getComputedStyle(e).color === 'rgb(255, 255, 255)' && getComputedStyle(e).backgroundColor === 'rgb(36, 41, 44)'"
             )
             if width > 880:
@@ -68,10 +68,21 @@ try:
             if width in (390, 1440):
                 page.screenshot(path=proof / f"{label}-overview-{width}.png", full_page=True)
             page.locator("#r03-volume").select_option("500")
-            expect(page.locator("#r03-unit")).to_have_text(re.compile(r"59\s*₽"))
-            page.get_by_role("link", name="Что входит в аудит").click()
+            expect(page.locator('[data-preview="integration"]')).to_have_text(re.compile(r"65\s*₽"))
+            page.get_by_role("link", name="Сравнить сценарии").click()
             expect(page.locator("#audit")).to_be_visible()
-            expect(page.locator("#audit").get_by_role("link", name="Открыть калькулятор")).to_have_attribute("href", re.compile(r"/#audit$"))
+            expect(page.locator('[data-tco-value="baseline-annual"]')).to_have_text(re.compile(r"1\s240\s000\s*₽"))
+            expect(page.locator('[data-tco-value="integration-annual"]')).to_have_text(re.compile(r"1\s040\s000\s*₽"))
+            expect(page.locator('[data-tco-value="replacement-payback"]')).to_have_text(re.compile(r"5,64\s*мес."))
+            expect(page.locator('[data-tco-value="integration-hours"]')).to_have_text(re.compile(r"83,33\s*ч/мес."))
+            if width in (390, 1440):
+                page.screenshot(path=proof / f"{label}-audit-{width}.png", full_page=True)
+            page.get_by_text("Изменить исходные данные", exact=True).click()
+            page.locator('input[name="integration-realized"]').fill("0")
+            expect(page.locator('[data-tco-value="integration-payback"]')).to_have_text("Не окупается")
+            expect(page.locator('[data-tco-value="integration-hours"]')).to_have_text(re.compile(r"83,33\s*ч/мес."))
+            expect(page.locator('[data-tco-value="replacement-payback"]')).to_have_text(re.compile(r"5,64\s*мес."))
+            assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
             page.go_back()
             expect(page.locator("#overview")).to_be_visible()
             if width <= 880:

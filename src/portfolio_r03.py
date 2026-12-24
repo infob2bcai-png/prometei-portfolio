@@ -101,16 +101,19 @@ def overview():
         {link("Платформа и продукты", "#products")}</div>
       <article class="r03-feature" aria-labelledby="r03-feature-title">
         <div class="r03-feature-copy"><h2 id="r03-feature-title">Бесплатный аудит внедрения ИИ</h2>
-          <p>Сравним стоимость одной операции до и после автоматизации. Оценим, когда внедрение окупится.</p>
-          {link("Что входит в аудит", "#audit", "r03-action primary")}</div>
-        <div class="r03-estimate">
+          <p>Сравните затраты на интеграцию ИИ и замену системы. Проверьте стоимость операции и окупаемость.</p>
+          {link("Сравнить сценарии", "#audit", "r03-action primary")}</div>
+        <div class="r03-estimate" data-tco-preview>
           <div class="r03-estimate-head"><h3>Стоимость одной операции</h3><span>Пример расчёта</span></div>
           <label class="r03-volume" data-enhanced hidden>Операций в месяц
             <select id="r03-volume"><option value="500">500</option><option value="1000" selected>1 000</option><option value="2000">2 000</option></select>
           </label>
-          <dl class="r03-numbers"><div><dt>Сейчас</dt><dd>93,33 ₽</dd></div>
-            <div><dt>После</dt><dd><output id="r03-unit" for="r03-volume" aria-live="polite">47 ₽</output></dd></div></dl>
-          {link("Открыть полный расчёт", AUDIT, "r03-text-link")}
+          <dl class="r03-numbers" aria-live="polite">
+            <div><dt>Сейчас</dt><dd data-preview="baseline">103,33 ₽</dd></div>
+            <div><dt>Интеграция</dt><dd data-preview="integration">50 ₽</dd></div>
+            <div><dt>Замена</dt><dd data-preview="replacement">36,33 ₽</dd></div>
+          </dl>
+          {link("Открыть полный расчёт", "#audit", "r03-text-link")}
         </div>
       </article>
       <section class="r03-overview-cases" aria-label="Проекты">{''.join(highlights)}</section>
@@ -147,9 +150,14 @@ def direction_panel(case):
     primary, secondary = links
     media = f'<figure class="r03-case-media">{picture(asset)}</figure>' if asset else ""
     if key == "audit":
-        media = f"""<div class="r03-case-visual tone-mint"><h3>Что считаем</h3>
-          <ol><li>Время и затраты сейчас</li><li>Расходы на внедрение и работу ИИ</li>
-          <li>Окупаемость при вашем объёме</li></ol>{link("Обсудить аудит", CONTACT)}</div>"""
+        return f"""
+        <section id="audit" class="r03-panel" data-panel aria-labelledby="r03-title-audit">
+          <div class="r03-titlebar"><div><h2 id="r03-title-audit">{title}</h2>
+            <p>Интеграция и замена в сравнении с текущим процессом. В полях пример.</p></div>
+            {link("Все направления", "#work")}</div>
+          <div data-tco-full><noscript>Для расчёта включите JavaScript.</noscript></div>
+          <div class="r03-actions">{link("Обсудить аудит", CONTACT)}{link(*secondary)}</div>
+        </section>"""
     if key == "assistant":
         media = f"""<div class="r03-case-visual tone-mint"><h3>Путь обращения</h3>
           <ol><li>Вопрос клиента</li><li>Ответ со ссылкой на источник</li><li>Передача сотруднику при необходимости</li></ol>
@@ -212,7 +220,9 @@ def russian_showcase(head, footer):
     html_head = head("ru", "", "Портфолио «Прометея»",
                      "Интерактивные примеры сайтов, ИИ, автоматизации, аналитики и продуктов платформы.", "portfolio-r03")
     html_head = html_head.replace('content="#142031"', 'content="#f5f7f7"').replace(
-        '</head>', '<script defer src="/assets/js/portfolio-r03.js"></script></head>')
+        '</head>', '<link rel="stylesheet" href="/assets/css/audit-tco.css">'
+        '<script defer src="/assets/js/audit-tco.js"></script>'
+        '<script defer src="/assets/js/portfolio-r03.js"></script></head>')
     inherited_footer = footer("ru")
     inherited_footer = inherited_footer[inherited_footer.index('<section id="consent"'):]
     page_footer = f"""<footer class="r03-footer" aria-label="Связь и настройки">
