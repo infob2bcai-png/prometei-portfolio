@@ -32,6 +32,15 @@ if target is None:
 
 widths = (320, 390, 768, 1024, 1440)
 results = []
+
+
+def check_hover(control):
+    colors = "(e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]"
+    before = control.evaluate(colors)
+    control.hover()
+    assert control.evaluate("e => getComputedStyle(e).textDecorationLine") == "none"
+    assert control.evaluate(colors) != before
+
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**options)
@@ -67,6 +76,12 @@ try:
                 )
             if width in (390, 1440):
                 page.screenshot(path=proof / f"{label}-overview-{width}.png", full_page=True)
+            if width > 880:
+                nav = page.locator('#r03-sidebar [href="#assistant"]')
+                check_hover(nav)
+                page.mouse.move(0, 0)
+                check_hover(page.get_by_role("link", name="Открыть полный расчёт"))
+                page.mouse.move(0, 0)
             page.locator("#r03-volume").select_option("500")
             expect(page.locator('[data-preview="integration"]')).to_have_text(re.compile(r"65\s*₽"))
             page.get_by_role("link", name="Сравнить сценарии").click()
@@ -107,6 +122,16 @@ try:
             page.reload()
             expect(page.locator("html")).to_have_attribute("data-r03-theme", "dark")
             expect(page.locator("#analytics")).to_be_visible()
+            if width > 880:
+                nav = page.locator('#r03-sidebar [href="#assistant"]')
+                check_hover(nav)
+                hover_fill = nav.evaluate("e => getComputedStyle(e).backgroundColor")
+                page.mouse.move(0, 0)
+                page.keyboard.press("Tab")
+                nav.focus()
+                assert nav.evaluate("e => getComputedStyle(e).textDecorationLine") == "none"
+                assert nav.evaluate("e => e.matches(':focus-visible')")
+                assert nav.evaluate("e => getComputedStyle(e).backgroundColor") != hover_fill
             if width == 1440:
                 page.screenshot(path=proof / f"{label}-case-dark.png", full_page=True)
             assert not errors, errors

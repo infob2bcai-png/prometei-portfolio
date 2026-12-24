@@ -7,6 +7,7 @@ body.theme-portfolio-r03 {
   --control: #e7eaea;
   --primary: #24292c;
   --on-primary: #fff;
+  --hover-fill: #dbe1e3;
   --focus: #d3e2ef;
   --focus-selected: #354e68;
   --mint: #e1f3eb;
@@ -32,6 +33,7 @@ body.theme-portfolio-r03 {
   --control: #343a3c;
   --primary: #eef2f1;
   --on-primary: #1e2426;
+  --hover-fill: #3c4447;
   --focus: #40586c;
   --focus-selected: #c1d9ee;
   --mint: #213e34;
@@ -107,10 +109,10 @@ body.theme-portfolio-r03 {
 .r03-language a { padding-inline: 10px; font-size: 13px; }
 .r03-language [aria-current] { background: var(--control); }
 .r03-menu { display: none; }
-.r03-text-link { background: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: 3px; justify-self: start; }
+.r03-text-link { background: transparent; color: var(--blue-ink); padding-inline: 6px; justify-self: start; }
 .theme-portfolio-r03 :where(.r03-action,.r03-nav-link,.r03-step-link,.r03-text-link,.r03-language a,.r03-brand):hover {
-  background: var(--focus);
-  color: var(--text);
+  background: var(--hover-fill);
+  color: var(--blue-ink);
 }
 body.theme-portfolio-r03 :where(.r03-action.primary,.r03-nav-link[aria-current],.r03-step-link[aria-current],.r03-theme[aria-pressed="true"],button.primary),
 .theme-portfolio-r03 :where(.r03-action,.r03-nav-link,.r03-step-link,.r03-text-link,.r03-language a,.r03-brand):active {
@@ -127,7 +129,11 @@ body.theme-portfolio-r03 :where(.r03-action.primary,.r03-nav-link[aria-current],
   background: var(--focus-selected);
   color: var(--on-primary);
 }
-body.theme-portfolio-r03 :where(.r03-preview,.r03-index-card):is(:focus-visible,:hover) {
+body.theme-portfolio-r03 :where(.r03-preview,.r03-index-card):hover {
+  background: var(--hover-fill);
+  color: var(--text);
+}
+body.theme-portfolio-r03 :where(.r03-preview,.r03-index-card):focus-visible {
   background: var(--focus);
   color: var(--text);
 }
